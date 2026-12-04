@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>andplus. — YOUR NAME</title>
+
+  <script src="lenis.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ─── TOP BAR ───────────────────────────────────── -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="topbar__back" href="index.html">&larr; На главную</a>
+      <span class="topbar__status">Открыт для проектов</span>
+    </div>
+  </header>
+
+  <!-- ─── PROJECT HEAD ──────────────────────────────── -->
+  <section class="project-head">
+    <div class="container">
+      <h1 class="project-head__title">andplus.</h1>
+      <p class="project-head__meta">Client: andplus · 2025-2026 · DOP, direction, editing, grading</p>
+    </div>
+  </section>
+
+  <!-- ─── PROJECT VIDEO #1 ───────────────────────────────────────────────────────
+       Вместо голого iframe — постер. Плеер YouTube подставляется по клику.
+       Меняй ID в двух местах: data-video-id и в адресе постера.
+  ──────────────────────────────────────────────────────────────────────────── -->
+  <section class="project-video">
+    <div class="container">
+      <div class="video-facade" data-mp4="video/andplus-beauty.mp4">
+
+        <img
+          class="video-facade__poster"
+          src="images/andplus-beauty_poster.jpg"
+          alt="andplus — experimental video"
+        />
+
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT THE PROJECT ─────────────────────────── -->
+  <section class="project-text">
+    <div class="container">
+      <h2 class="section-title reveal">О проекте</h2>
+      <div class="project-text__body reveal">
+        <p>
+          andplus is a cosmetics brand with an experimental approach to positioning.
+          The initial task was to make a series of how-to videos (presented below), where the use of the products is simply
+          shown step by step. But then the client wanted to try making an experimental video from the footage we had.
+          After long experiments, the result was a rather strange, but in its own way interesting video.
+        </p>
+        <p>
+          The videos were later used on social media, on the website, and in "Gold Apple" stores across several
+          countries. I prepared a brief for an outsourced editor to resize them for different formats,
+          and some stills were posted separately.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECT VIDEO #2 (how-to series) ───────────────────────────────────────
+       Второе видео — замени data-video-id и src постера на нужный ID.
+  ──────────────────────────────────────────────────────────────────────────── -->
+  <section class="project-video">
+    <div class="container">
+      <div class="video-facade" data-mp4="video/andplus-beauty-2.mp4">
+
+        <img
+          class="video-facade__poster"
+          src="images/andplus-beauty_poster.jpg"
+          alt="andplus — how-to series"
+        />
+
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────── -->
+  <footer class="contact">
+    <div class="container">
+      <a class="contact__email" href="index.html">&larr; На главную</a>
+      <div class="contact__row">
+        <span>© 2025 YOUR NAME</span>
+        <div class="contact__links">
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" target="_blank" rel="noopener">Behance</a>
+          <a href="#" target="_blank" rel="noopener">Vimeo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

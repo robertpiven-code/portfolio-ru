@@ -1,0 +1,840 @@
+/* =============================================================================
+   PORTFOLIO v2 — style.css
+   Black background · Helvetica Neue · white text · red accent on hover
+============================================================================= */
+
+/* ─── TOKENS ─────────────────────────────────────────────────────────────── */
+:root {
+  --bg:        #000000;
+  --text:      #FFFFFF;
+  --text-dim:  rgba(255, 255, 255, 0.55);
+  --line:      rgba(255, 255, 255, 0.14);
+
+  /* Цвет курсора при наведении — меняй здесь, применится везде */
+  --accent:     #FF2D2D;
+  --accent-soft: rgba(255, 45, 45, 0.12);
+
+  --font: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 40px;
+  --sp-6: 48px;
+  --sp-8: 64px;
+  --sp-10: 80px;
+  --sp-12: 96px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Единый контейнер — эталон ширины для всего сайта */
+  --container-max: 1100px;
+  --container-px:  24px;
+}
+
+/* ─── RESET ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ─── NATIVE CURSOR OFF ──────────────────────────────────────────────────────
+   Браузер сам ставит cursor:pointer на ссылки и кнопки — перебиваем явно,
+   иначе поверх кастомного круга появляется «палец».
+────────────────────────────────────────────────────────────────────────────── */
+a, button, input, textarea, select, label, summary,
+[role="button"], [role="link"], .project-card, .play-btn,
+.video-frame, .video-facade, .embed-16x9, .modal, .modal__close {
+  cursor: none;
+}
+
+@media (hover: none) {
+  html, body, a, button, input, textarea, select { cursor: auto; }
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-px);
+}
+
+section { padding: var(--sp-8) 0; }
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font);
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+h1 { font-size: 36px; }
+h2 { font-size: 26px; }
+h3 { font-size: 19px; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 32px; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 18px; }
+}
+
+p { color: var(--text); font-weight: 400; }
+
+.section-title {
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: var(--sp-4);
+}
+
+/* ─── CUSTOM CURSOR ──────────────────────────────────────────────────────── */
+.cursor, .cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.cursor {
+  width: 30px; height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: width 280ms var(--ease), height 280ms var(--ease),
+              background 280ms var(--ease), border-color 280ms var(--ease),
+              box-shadow 280ms var(--ease), opacity 160ms linear;
+}
+
+.cursor-dot {
+  width: 5px; height: 5px;
+  background: var(--text);
+  transition: background 280ms var(--ease), opacity 160ms linear;
+}
+
+/* При наведении на видео, кнопку или карточку — круг растёт и краснеет */
+body.cursor-hover .cursor {
+  width: 56px; height: 56px;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 22px rgba(255, 45, 45, 0.35);
+}
+
+body.cursor-hover .cursor-dot {
+  background: var(--accent);
+  opacity: 0;
+}
+
+@media (hover: none) {
+  .cursor, .cursor-dot { display: none; }
+}
+
+/* ─── REVEAL ─────────────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+}
+
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ─── TOP BAR ────────────────────────────────────────────────────────────── */
+.topbar {
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.topbar__name,
+.topbar__status,
+.topbar__back {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.topbar__status { color: var(--text-dim); }
+.topbar__back { transition: opacity 200ms var(--ease); }
+.topbar__back:hover { opacity: 0.6; }
+
+/* ─── SHOWREEL ───────────────────────────────────────────────────────────── */
+.showreel { padding: var(--sp-6) 0 var(--sp-10); }
+
+.showreel__title {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: var(--sp-3);
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0a0a0a;
+  overflow: hidden;
+  cursor: none;
+}
+
+.video-frame__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: opacity 300ms var(--ease), transform 600ms var(--ease);
+}
+
+.video-frame:hover .video-frame__poster {
+  opacity: 1;
+  transform: scale(1.01);
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transition: background 240ms var(--ease), transform 240ms var(--ease),
+              border-color 240ms var(--ease), color 240ms var(--ease);
+}
+
+.play-btn svg { width: 22px; height: 22px; margin-left: 3px; }
+
+.play-btn:hover,
+.play-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+  color: var(--accent);
+  transform: translate(-50%, -50%) scale(1.06);
+  outline: none;
+}
+
+.showreel__caption {
+  margin-top: var(--sp-2);
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+/* ─── PROJECTS GRID ──────────────────────────────────────────────────────── */
+.projects { padding: var(--sp-10) 0; }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+@media (max-width: 700px) {
+  .project-grid { grid-template-columns: 1fr; gap: var(--sp-3); }
+}
+
+.project-card { display: block; }
+
+.project-card__thumb {
+  width: 100%;
+  aspect-ratio: 400 / 250;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.project-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease), opacity 300ms var(--ease);
+  opacity: 0.9;
+}
+
+.project-card:hover .project-card__thumb img {
+  transform: scale(1.03);
+  opacity: 1;
+}
+
+.project-card__title {
+  margin-top: var(--sp-2);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.project-card__tags {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+/* ─── ABOUT ──────────────────────────────────────────────────────────────── */
+.about { padding: var(--sp-10) 0; }
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--sp-6);
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .about__grid { grid-template-columns: 1fr; gap: var(--sp-4); }
+}
+
+.about__photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.about__photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.about__lead {
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: var(--sp-2);
+}
+
+.about__body {
+  font-size: 16px;
+  color: var(--text-dim);
+  margin-bottom: var(--sp-4);
+  max-width: 52ch;
+}
+
+.about__list { border-top: 1px solid var(--line); }
+
+.about__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.about__list li span:first-child { font-weight: 500; }
+.about__list li span:last-child { color: var(--text-dim); text-align: right; }
+
+@media (max-width: 500px) {
+  .about__list li { flex-direction: column; gap: 2px; }
+  .about__list li span:last-child { text-align: left; }
+}
+
+/* ─── CONTACT / FOOTER ───────────────────────────────────────────────────── */
+.contact {
+  padding: var(--sp-10) 0 var(--sp-6);
+  border-top: 1px solid var(--line);
+}
+
+.contact__title {
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: var(--sp-2);
+}
+
+.contact__email {
+  display: inline-block;
+  font-size: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 3px;
+  margin-bottom: var(--sp-6);
+  transition: opacity 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+.contact__email:hover { opacity: 0.7; border-color: #fff; }
+
+.contact__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.contact__links { display: flex; gap: var(--sp-3); }
+
+.contact__links a {
+  color: var(--text-dim);
+  transition: color 200ms var(--ease);
+}
+
+.contact__links a:hover { color: var(--text); }
+
+@media (max-width: 500px) {
+  .contact__row { flex-direction: column; align-items: flex-start; }
+}
+
+/* ─── VIDEO MODAL ────────────────────────────────────────────────────────── */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(0, 0, 0, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-3);
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+  cursor: none;
+}
+
+.modal[hidden] { display: none; }
+.modal.is-open { opacity: 1; }
+
+.modal__inner {
+  width: 100%;
+  max-width: var(--container-max);
+}
+
+.modal__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.modal__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.modal__close {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  width: 44px; height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1;
+  cursor: none;
+  transition: border-color 200ms var(--ease), background 200ms var(--ease),
+              color 200ms var(--ease);
+}
+
+.modal__close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* =============================================================================
+   PROJECT PAGE — все секции выровнены по одному контейнеру
+============================================================================= */
+
+/* ─── PROJECT HEAD ───────────────────────────────────────────────────────── */
+.project-head { padding: var(--sp-8) 0 var(--sp-4); }
+
+.project-head__title {
+  font-size: 36px;
+  font-weight: 500;
+  margin-bottom: var(--sp-1);
+}
+
+.project-head__meta {
+  font-size: 15px;
+  color: var(--text-dim);
+}
+
+/* ─── PROJECT VIDEO ──────────────────────────────────────────────────────────
+   Вместо голого iframe — постер с кнопкой. Плеер подставляется по клику
+   (см. script.js). Так нативный курсор YouTube не появляется при наведении.
+────────────────────────────────────────────────────────────────────────────── */
+.project-video { padding: 0 0 var(--sp-6); }
+
+.video-facade {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0a0a0a;
+  overflow: hidden;
+  cursor: none;
+}
+
+.video-facade__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: opacity 300ms var(--ease), transform 600ms var(--ease);
+}
+
+.video-facade:hover .video-facade__poster {
+  opacity: 1;
+  transform: scale(1.01);
+}
+
+.video-facade iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Запасной вариант на случай старой разметки с прямым iframe */
+.embed-16x9 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0a0a0a;
+}
+
+.embed-16x9 iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ─── LANDING STRIP ──────────────────────────────────────────────────────────
+   Вертикальное полотно без отступов — картинки сливаются в единое полотно.
+   Ширина совпадает с .container (max-width: 1100px, padding: 0 24px).
+────────────────────────────────────────────────────────────────────────────── */
+.landing-strip {
+  padding: 0 0 var(--sp-10);
+}
+
+.landing-strip__slide {
+  width: 100%;
+  line-height: 0; /* убирает зазор под inline-img */
+}
+
+.landing-strip__slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0;
+  box-shadow: none;
+  /* Если картинка не загружена — показываем тёмный плейсхолдер нужной высоты */
+  min-height: 60px;
+  background: #111;
+}
+
+/* ─── PROJECT DESCRIPTION ────────────────────────────────────────────────── */
+.project-text { padding: 0 0 var(--sp-10); }
+
+.project-text__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  max-width: 68ch;
+}
+
+.project-text__body p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-dim);
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   PHOTO GRID (миниатюры) + LIGHTBOX
+   ─────────────────────────────────────────────────────────────────────────────
+   Зазоры меняются одной цифрой: --photo-gap.
+   Пропорция миниатюр: --photo-ratio (4 / 5 → портрет; 1 / 1 → квадрат;
+   auto → натуральная пропорция фото, тогда строки будут разной высоты).
+═════════════════════════════════════════════════════════════════════════════ */
+
+.photo-grid {
+  --photo-gap:   12px;
+  --photo-ratio: 4 / 5;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--photo-gap);
+}
+
+.photo-grid__item {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #111;
+  overflow: hidden;
+  aspect-ratio: var(--photo-ratio);
+  cursor: none;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+}
+
+.photo-grid__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 700ms var(--ease);
+  will-change: transform;
+}
+
+.photo-grid__item:hover img,
+.photo-grid__item:focus-visible img {
+  transform: scale(1.035);
+}
+
+/* тонкая красная рамка по краю миниатюры при наведении */
+.photo-grid__item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  transition: border-color 300ms var(--ease);
+  pointer-events: none;
+}
+
+.photo-grid__item:hover::after,
+.photo-grid__item:focus-visible::after {
+  border-color: rgba(255, 45, 45, 0.55);
+}
+
+.photo-grid__item:focus-visible { outline: none; }
+
+@media (max-width: 900px) {
+  .photo-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .photo-grid { grid-template-columns: 1fr; --photo-gap: 10px; }
+}
+
+/* ─── LIGHTBOX ─────────────────────────────────────────────────────────────── */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;                 /* ниже кастомного курсора (10000) */
+  background: rgba(0, 0, 0, 0.965);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 80px 76px;
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+  cursor: none;
+}
+
+.lightbox[hidden] { display: none; }
+.lightbox.is-open { opacity: 1; }
+
+.lightbox__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.975);
+  transition: opacity 320ms var(--ease), transform 460ms var(--ease);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox.is-open .lightbox__img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* кнопки */
+.lightbox__close,
+.lightbox__nav {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  opacity: 0.55;
+  transition: opacity 240ms var(--ease), color 240ms var(--ease), transform 240ms var(--ease);
+  cursor: none;
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.lightbox__close {
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+}
+
+.lightbox__nav {
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translateY(-50%);
+}
+
+.lightbox__nav--prev { left: 16px; }
+.lightbox__nav--next { right: 16px; }
+
+.lightbox__nav:disabled {
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.lightbox__close svg,
+.lightbox__nav svg {
+  width: 22px;
+  height: 22px;
+}
+
+.lightbox__counter {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .lightbox { padding: 56px 12px 64px; }
+  .lightbox__nav { width: 40px; height: 40px; }
+  .lightbox__nav--prev { left: 4px; }
+  .lightbox__nav--next { right: 4px; }
+  .lightbox__counter { bottom: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox__img,
+  .photo-grid__item img { transition: none; }
+  .lightbox__img { transform: none; }
+}
+
+/* блокировка прокрутки под открытым лайтбоксом */
+body.lightbox-open { overflow: hidden; }
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   РЕЖИМ «НАТУРАЛЬНЫЕ ПРОПОРЦИИ» — для фото разных форматов
+   ─────────────────────────────────────────────────────────────────────────────
+   Добавь классу .photo-grid ещё и .photo-grid--natural (уже стоит в разметке).
+
+   Что даёт: вертикальные, горизонтальные и квадратные кадры идут в своих
+   пропорциях и НЕ обрезаются. Зазоры остаются равными 12px и по вертикали,
+   и по горизонтали.
+
+   Важно: порядок течёт сверху вниз по колонке, а не слева направо.
+   Нужен ровный ряд миниатюр с одинаковым кадром — убери .photo-grid--natural,
+   тогда работает режим с --photo-ratio и object-fit: cover.
+═════════════════════════════════════════════════════════════════════════════ */
+
+.photo-grid--natural {
+  display: block;
+  column-count: var(--photo-cols, 2);   /* 2 — для горизонтальных кадров; поставь 3, если нужно мельче */
+  column-gap: var(--photo-gap);
+  margin-bottom: calc(-1 * var(--photo-gap)); /* съедаем хвост снизу */
+}
+
+.photo-grid--natural .photo-grid__item {
+  display: block;
+  width: 100%;
+  aspect-ratio: auto;
+  margin: 0 0 var(--photo-gap);
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  background: #111;
+}
+
+.photo-grid--natural .photo-grid__item img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .photo-grid--natural { column-count: 2; }
+}
+
+@media (max-width: 560px) {
+  .photo-grid--natural { column-count: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-grid--natural .photo-grid__item img { transition: none; }
+}
+
+
+/* ─── MP4 PLAYER (свои файлы, без YouTube) ─────────────────────────────────── */
+
+.video-facade__player,
+.modal__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  border: 0;
+  cursor: auto;          /* над нативными контролами нужен обычный указатель */
+}
+
+.modal__frame { background: #000; }

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Роберт Пивен — моушн-дизайнер и режиссёр</title>
+
+  <!-- Inter is loaded only as a fallback for systems without Helvetica Neue -->
+
+  <script src="lenis.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ─── TOP BAR ───────────────────────────────────── -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <span class="topbar__name">Robert Piven</span>
+      <span class="topbar__status">Открыт для проектов</span>
+    </div>
+  </header>
+
+  <!-- ─── SHOWREEL (первая секция) ──────────────────── -->
+  <section class="showreel">
+    <div class="container">
+      <h1 class="showreel__title">Шоурил 2025</h1>
+
+      <div class="video-frame" data-mp4="video/showreel.mp4" data-poster="images/showreel_cover_2_00000.jpg">
+        <img
+          class="video-frame__poster"
+          src="images/showreel_cover_2_00000.jpg"
+          alt="Превью шоурила"
+        />
+        <button class="play-btn" type="button" aria-label="Смотреть шоурил">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="9,6 19,12 9,18" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="showreel__caption">Моушн-дизайнер и режиссёр — 2025</p>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ──────────────────────────────────── -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <h2 class="section-title reveal">Проекты</h2>
+
+      <div class="project-grid">
+
+        <a class="project-card reveal" href="project-beauty-reel.html">
+          <div class="project-card__thumb">
+            <img
+              src="images/beauty_cover.jpg"
+              onerror="this.onerror=null;this.src='images/beauty_cover.png';"
+              alt="Beauty reel"
+            />
+          </div>
+          <h3 class="project-card__title">Бьюти шоурил</h3>
+          <p class="project-card__tags">Оператор · Монтаж · Цветокоррекция</p>
+        </a>
+
+        <a class="project-card reveal" href="project-photos.html">
+          <div class="project-card__thumb">
+            <img
+              src="images/photos_main_preview.jpg"
+              onerror="this.onerror=null;this.src='images/photos_main_preview.png';"
+              alt="Photography"
+            />
+          </div>
+          <h3 class="project-card__title">Фотографии</h3>
+          <p class="project-card__tags">Оператор · Фотография · Цветокоррекция</p>
+        </a>
+
+        <!-- onerror: если файла с нижним подчёркиванием в конце нет,
+             подставляется вариант без него. Так превью не пропадёт
+             при любом из двух написаний имени. -->
+        <a class="project-card reveal" href="project-lumiere.html">
+          <div class="project-card__thumb">
+            <img
+              src="images/nunkoro_main_preview_.jpg"
+              onerror="this.onerror=null;this.src='images/nunkoro_main_preview.jpg';"
+              alt="Nunkoro beauty"
+            />
+          </div>
+          <h3 class="project-card__title">Nunkoro beauty</h3>
+          <p class="project-card__tags">Оператор · Монтаж · Цветокоррекция</p>
+        </a>
+
+        <a class="project-card reveal" href="project-neydo.html">
+          <div class="project-card__thumb">
+            <img src="images/neydo_main_preview.jpg" alt="Neydo parfume" />
+          </div>
+          <h3 class="project-card__title">Neydo parfume</h3>
+          <p class="project-card__tags">Оператор · Монтаж · Цветокоррекция</p>
+        </a>
+
+        <a class="project-card reveal" href="project-andplus-beauty.html">
+          <div class="project-card__thumb">
+            <img src="images/andplus_main_preview.jpg" alt="andplus." />
+          </div>
+          <h3 class="project-card__title">andplus.</h3>
+          <p class="project-card__tags">Оператор · монтаж · звук</p>
+        </a>
+
+        <a class="project-card reveal" href="project-weather.html">
+          <div class="project-card__thumb">
+            <img src="images/weater_main_preview.jpg" alt="Weather forecast" />
+          </div>
+          <h3 class="project-card__title">Прогноз погоды</h3>
+          <p class="project-card__tags">Монтаж · 3D · Моушн-дизайн</p>
+        </a>
+
+        <a class="project-card reveal" href="project-F1.html">
+          <div class="project-card__thumb">
+            <img src="images/F1_main_preview.png" alt="Audi F1" />
+          </div>
+          <h3 class="project-card__title">Audi F1</h3>
+          <p class="project-card__tags">3D · Монтаж · Моушн-дизайн</p>
+        </a>
+
+        <a class="project-card reveal" href="project-faces.html">
+          <div class="project-card__thumb">
+            <img src="images/faces_main_preview_00226.jpg" alt="Neydo X Faces" />
+          </div>
+          <h3 class="project-card__title">Neydo X Faces</h3>
+          <p class="project-card__tags">Оператор · Монтаж · Цветокоррекция</p>
+        </a>
+
+        <a class="project-card reveal" href="project-rad.html">
+          <div class="project-card__thumb">
+            <img src="images/rad_cover00090042.jpg" alt="Rad" />
+          </div>
+          <h3 class="project-card__title">Rad</h3>
+          <p class="project-card__tags">Оператор · Монтаж · Цветокоррекция</p>
+        </a>
+
+        <a class="project-card reveal" href="project-jazz.html">
+          <div class="project-card__thumb">
+            <img src="images/jazz.jpg" alt="Jazz" />
+          </div>
+          <h3 class="project-card__title">Jazz (короткометражка)</h3>
+          <p class="project-card__tags">Оператор · Монтаж · Цветокоррекция · Режиссура · Идея · Звук</p>
+        </a>
+
+        <a class="project-card reveal" href="project-kolonochka.html">
+          <div class="project-card__thumb">
+            <img
+              src="images/kolonochka_cover.jpg"
+              onerror="this.onerror=null;this.src='images/kolonochka_cover.png';"
+              alt="Kolonochka"
+            />
+          </div>
+          <h3 class="project-card__title">Kolonochka (vlog)</h3>
+          <p class="project-card__tags">Оператор · Монтаж · Моушн-дизайн · Цветокоррекция</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title reveal">О себе</h2>
+
+      <div class="about__grid reveal">
+        <div class="about__photo">
+          <img src="images/ebalo_ready_1_00000.jpg" alt="Портрет Роберта Пивена" />
+        </div>
+
+        <div class="about__content">
+          <p class="about__lead">
+            Моушн-дизайнер и режиссёр с опытом в фэшн- и бьюти-индустрии.
+
+          </p>
+          <p class="about__body">
+            Работаю на всех этапах производства: препродакшен, съёмка, монтаж, цветокоррекция и моушн-дизайн. Мне важно, что чувствуешь в кадре, а не только как он выглядит.
+          </p>
+          <ul class="about__list">
+            <li><span>Оператор + режиссура</span><span>Бренд- и mood-видео · Эдиториалы · Кампании</span></li>
+            <li><span>Моушн</span><span>Титры · 3D · VFX</span></li>
+            <li><span>Постпродакшен</span><span>Цветокоррекция · Монтаж</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ───────────────────────────────────── -->
+  <footer class="contact" id="contact">
+    <div class="container">
+      <h2 class="contact__title reveal">Давайте работать вместе</h2>
+      <a class="contact__email reveal" id="emailLink" href="mailto:robertpiven@gmail.com">robertpiven@gmail.com</a>
+      <div class="contact__row reveal">
+        <span>© 2026 Robert Piven</span>
+        <div class="contact__links">
+          <a href="https://www.instagram.com/robert_kyda/?hl=ru" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.behance.net/robertpiven" target="_blank" rel="noopener">Behance</a>
+          <a href="https://vimeo.com/user123072739" target="_blank" rel="noopener">Vimeo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── VIDEO MODAL ───────────────────────────────── -->
+  <div class="modal" id="videoModal" hidden>
+    <button class="modal__close" id="modalClose" type="button" aria-label="Закрыть">&times;</button>
+    <div class="modal__inner">
+      <div class="modal__frame" id="modalFrame"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

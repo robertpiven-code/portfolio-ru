@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography — Robert Piven</title>
+
+  <script src="lenis.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ─── TOP BAR ─────────────────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="topbar__back" href="index.html">&larr; На главную</a>
+      <span class="topbar__status">Открыт для проектов</span>
+    </div>
+  </header>
+
+  <!-- ─── PROJECT HEAD ────────────────────────────────────────────────────── -->
+  <section class="project-head">
+    <div class="container">
+      <h1 class="project-head__title">Photography</h1>
+      <p class="project-head__meta">2026 · DOP, photography, grading</p>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT THE PROJECT ───────────────────────────────────────────────── -->
+  <section class="project-text">
+    <div class="container">
+      <h2 class="section-title reveal">О проекте</h2>
+      <div class="project-text__body reveal">
+        <p>
+          Replace this paragraph with the project description.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PHOTOS (сетка миниатюр) ────────────────────────────────────────────
+       Файлы: images/photo-01.jpg … photo-20.jpg.
+       Расширение любое из jpg / jpeg / png / webp / avif, можно вперемешку.
+       Пропорции НЕ кропаются — кадр показывается целиком, зазоры равные 12px.
+
+       Порядок слотов и ожидаемая пропорция (по 4 в строке):
+       01 4:3 · 02 16:9 · 03 4:3 · 04 5:2
+       05 4:3 · 06 16:9 · 07 4:3 · 08 5:2
+       09 4:3 · 10 16:9 · 11 4:3 · 12 5:2
+       13 4:3 · 14 16:9 · 15 4:3 · 16 5:2
+       17 4:3 · 18 16:9 · 19 4:3 · 20 5:2
+
+       4:3 — 10 шт · 16:9 (с вариациями) — 5 шт · 5:2 (с вариациями) — 5 шт.
+       Фактическая пропорция твоего файла главнее подписи: если положишь
+       горизонталь другого размера, она просто встанет как есть, без обрезки.
+
+       Больше/меньше фото — добавь или удали <button class="photo-grid__item">,
+       счётчик в просмотрщике пересчитается сам.
+       Отдельный файл в высоком разрешении — data-full="images/photo-01-full.jpg".
+  ──────────────────────────────────────────────────────────────────────────── -->
+  <section class="photos">
+    <div class="container">
+      <h2 class="section-title reveal">Фотографии</h2>
+
+      <div class="photo-grid photo-grid--natural reveal">
+        <!-- 01 → 4:3 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 1">
+          <img
+            src="images/photo-01.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 1"
+            loading="eager"
+          />
+        </button>
+        <!-- 02 → 16:9 ~ 1.78:1 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 2">
+          <img
+            src="images/photo-02.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 2"
+            loading="eager"
+          />
+        </button>
+        <!-- 03 → 4:3 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 3">
+          <img
+            src="images/photo-03.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 3"
+            loading="eager"
+          />
+        </button>
+        <!-- 04 → 5:2 ~ 2.50:1 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 4">
+          <img
+            src="images/photo-04.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 4"
+            loading="eager"
+          />
+        </button>
+        <!-- 05 → 4:3 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 5">
+          <img
+            src="images/photo-05.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 5"
+            loading="lazy"
+          />
+        </button>
+        <!-- 06 → 16:9 ~ 1.69:1 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 6">
+          <img
+            src="images/photo-06.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 6"
+            loading="lazy"
+          />
+        </button>
+        <!-- 07 → 4:3 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 7">
+          <img
+            src="images/photo-07.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 7"
+            loading="lazy"
+          />
+        </button>
+        <!-- 08 → 5:2 ~ 2.65:1 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 8">
+          <img
+            src="images/photo-08.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 8"
+            loading="lazy"
+          />
+        </button>
+        <!-- 09 → 4:3 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 9">
+          <img
+            src="images/photo-09.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 9"
+            loading="lazy"
+          />
+        </button>
+        <!-- 10 → 16:9 ~ 1.85:1 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 10">
+          <img
+            src="images/photo-10.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 10"
+            loading="lazy"
+          />
+        </button>
+        <!-- 11 → 4:3 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 11">
+          <img
+            src="images/photo-11.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 11"
+            loading="lazy"
+          />
+        </button>
+        <!-- 12 → 5:2 ~ 2.30:1 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 12">
+          <img
+            src="images/photo-12.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 12"
+            loading="lazy"
+          />
+        </button>
+        <!-- 13 → 4:3 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 13">
+          <img
+            src="images/photo-13.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 13"
+            loading="lazy"
+          />
+        </button>
+        <!-- 14 → 16:9 ~ 1.67:1 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 14">
+          <img
+            src="images/photo-14.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 14"
+            loading="lazy"
+          />
+        </button>
+        <!-- 15 → 4:3 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 15">
+          <img
+            src="images/photo-15.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 15"
+            loading="lazy"
+          />
+        </button>
+        <!-- 16 → 5:2 ~ 2.40:1 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 16">
+          <img
+            src="images/photo-16.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 16"
+            loading="lazy"
+          />
+        </button>
+        <!-- 17 → 4:3 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 17">
+          <img
+            src="images/photo-17.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 17"
+            loading="lazy"
+          />
+        </button>
+        <!-- 18 → 16:9 ~ 1.75:1 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 18">
+          <img
+            src="images/photo-18.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 18"
+            loading="lazy"
+          />
+        </button>
+        <!-- 19 → 4:3 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 19">
+          <img
+            src="images/photo-19.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 19"
+            loading="lazy"
+          />
+        </button>
+        <!-- 20 → 5:2 ~ 2.75:1 -->
+        <button class="photo-grid__item" type="button" aria-label="Open photo 20">
+          <img
+            src="images/photo-20.jpg"
+            data-exts="jpg,jpeg,png,webp,avif"
+            alt="Photography — photo 20"
+            loading="lazy"
+          />
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LIGHTBOX ────────────────────────────────────────────────────────── -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="lightbox__stage">
+      <img class="lightbox__img" alt="" />
+
+      <button class="lightbox__close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M5 5l14 14M19 5L5 19" />
+        </svg>
+      </button>
+
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M15 4l-8 8 8 8" />
+        </svg>
+      </button>
+
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M9 4l8 8-8 8" />
+        </svg>
+      </button>
+    </div>
+
+    <span class="lightbox__counter">01 / 20</span>
+  </div>
+
+  <!-- ─── FOOTER ──────────────────────────────────────────────────────────── -->
+  <footer class="contact">
+    <div class="container">
+      <a class="contact__email" href="index.html">&larr; На главную</a>
+      <div class="contact__row">
+        <span>© 2026 Robert Piven</span>
+        <div class="contact__links">
+          <a href="https://www.instagram.com/robert_kyda/?hl=ru" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.behance.net/robertpiven" target="_blank" rel="noopener">Behance</a>
+          <a href="https://vimeo.com/user123072739" target="_blank" rel="noopener">Vimeo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

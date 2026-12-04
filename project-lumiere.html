@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nunkoro beauty — Robert Piven</title>
+
+  <script src="lenis.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ─── TOP BAR ───────────────────────────────────── -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="topbar__back" href="index.html">&larr; На главную</a>
+      <span class="topbar__status">Открыт для проектов</span>
+    </div>
+  </header>
+
+  <!-- ─── PROJECT HEAD ──────────────────────────────── -->
+  <section class="project-head">
+    <div class="container">
+      <h1 class="project-head__title">Nunkoro</h1>
+      <p class="project-head__meta">2023 — 2026 · DOP, direction, editing, grading</p>
+    </div>
+  </section>
+
+  <!-- ─── PROJECT VIDEO ──────────────────────────────────────────────────────────
+       Плеер YouTube подставляется по клику (script.js, секция 5).
+
+       ВАЖНО ПРО ПОСТЕР: у этого видео нет кадра maxresdefault — YouTube отдаёт
+       на него 404 и картинку-заглушку. Поэтому в onerror стоит запасной
+       hqdefault.jpg, который существует всегда. Если захочешь свой кадр —
+       положи файл в images/ и замени src на "images/имя_файла.jpg",
+       тогда onerror можно удалить.
+  ──────────────────────────────────────────────────────────────────────────── -->
+  <section class="project-video">
+    <div class="container">
+      <div class="video-facade" data-mp4="video/lumiere.mp4">
+
+        <img
+          class="video-facade__poster"
+          src="images/lumiere_poster.jpg"
+          alt="Видео"
+        />
+
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT THE PROJECT ─────────────────────────── -->
+  <section class="project-text">
+    <div class="container">
+      <h2 class="section-title reveal">О проекте</h2>
+      <div class="project-text__body reveal">
+        <p>
+          This project for Nunkoro Beauty is a series of different video formats shot in Korea: street,
+          how-to, and mood videos. Here are a couple of the mood videos, where the goal was to convey
+          the serene lifestyle the brand identifies with.
+        </p>
+        <p>
+          The client wanted calm videos with natural colors (in places almost log)
+          and a slow pace. For video content, they might seem boring, but the client
+          wanted to emphasize "pleasant ordinariness" and a peaceful routine — the space
+          where the product belongs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LANDING PRESENTATION ────────────────────────── -->
+  <section class="landing-strip">
+    <div class="container">
+
+      <div class="landing-strip__slide">
+        <img src="images/lumiere-landing-1.jpg" alt="Nunkoro — кадр 1" />
+      </div>
+
+      <div class="landing-strip__slide">
+        <img src="images/lumiere-landing-2.jpg" alt="Nunkoro — кадр 2" />
+      </div>
+
+      <div class="landing-strip__slide">
+        <img src="images/lumiere-landing-3.jpg" alt="Nunkoro — кадр 3" />
+      </div>
+
+      <div class="landing-strip__slide">
+        <img src="images/lumiere-landing-4.jpg" alt="Nunkoro — кадр 4" />
+      </div>
+
+      <div class="landing-strip__slide">
+        <img src="images/lumiere-landing-5.jpg" alt="Nunkoro — кадр 5" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────── -->
+  <footer class="contact">
+    <div class="container">
+      <a class="contact__email" href="index.html">&larr; На главную</a>
+      <div class="contact__row">
+        <span>© 2026 Robert Piven</span>
+        <div class="contact__links">
+          <a href="https://www.instagram.com/robert_kyda/?hl=ru" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.behance.net/robertpiven" target="_blank" rel="noopener">Behance</a>
+          <a href="https://vimeo.com/user123072739" target="_blank" rel="noopener">Vimeo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

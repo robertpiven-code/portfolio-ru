@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jazz (short film) — Robert Piven</title>
+
+  <script src="lenis.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ─── TOP BAR ───────────────────────────────────── -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="topbar__back" href="index.html">&larr; На главную</a>
+      <span class="topbar__status">Открыт для проектов</span>
+    </div>
+  </header>
+
+  <!-- ─── PROJECT HEAD ──────────────────────────────── -->
+  <section class="project-head">
+    <div class="container">
+      <h1 class="project-head__title">Jazz (short film)</h1>
+      <p class="project-head__meta">2025 · DOP, direction, editing, grading, sound</p>
+    </div>
+  </section>
+
+  <!-- ─── PROJECT VIDEO ──────────────────────────────────────────────────────────
+       Vimeo-ролик. Скрипт (script.js, секция 5) читает data-vimeo-id и по клику
+       подставляет плеер Vimeo. Постер берётся с vumbnail.com/<ID>.jpg
+       Если поменяешь видео — поменяй ID в двух местах: data-vimeo-id и в src постера.
+  ──────────────────────────────────────────────────────────────────────────── -->
+  <section class="project-video">
+    <div class="container">
+      <div class="video-facade" data-mp4="video/jazz.mp4">
+
+        <img
+          class="video-facade__poster"
+          src="https://vumbnail.com/1144103889.jpg"
+          alt="Jazz — short film"
+        />
+
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT THE PROJECT ─────────────────────────── -->
+  <section class="project-text">
+    <div class="container">
+      <h2 class="section-title reveal">О проекте</h2>
+      <div class="project-text__body reveal">
+        <p>Jazz is a short film made as a personal project — a study of rhythm, movement and light, cut to music. Shot and finished end to end: idea, direction, camera, editing, color grading and sound.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────── -->
+  <footer class="contact">
+    <div class="container">
+      <a class="contact__email" href="index.html">&larr; На главную</a>
+      <div class="contact__row">
+        <span>© 2026 Robert Piven</span>
+        <div class="contact__links">
+          <a href="https://www.instagram.com/robert_kyda/?hl=ru" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.behance.net/robertpiven" target="_blank" rel="noopener">Behance</a>
+          <a href="https://vimeo.com/user123072739" target="_blank" rel="noopener">Vimeo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
