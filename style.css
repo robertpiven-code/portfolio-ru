@@ -499,6 +499,13 @@ body.cursor-hover .cursor-dot {
   cursor: none;
 }
 
+.video-facade--portrait {
+  aspect-ratio: 9 / 16;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .video-facade__poster {
   width: 100%;
   height: 100%;
@@ -507,7 +514,14 @@ body.cursor-hover .cursor-dot {
   transition: opacity 300ms var(--ease), transform 600ms var(--ease);
 }
 
-.video-facade:hover .video-facade__poster {
+.video-facade:hover .video-facade--portrait {
+  aspect-ratio: 9 / 16;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.video-facade__poster {
   opacity: 1;
   transform: scale(1.01);
 }

@@ -173,7 +173,7 @@ if (typeof Lenis !== 'undefined') {
      data-vimeo-id="..."  → Vimeo     (постер можно взять с vumbnail.com/ID.jpg)
    Обрабатывает ВСЕ .video-facade на странице. */
 (function initVideoFacades() {
-  const facades = document.querySelectorAll('.video-facade');
+  const facades = document.querySelectorAll('.video-facade, .video-frame');
   if (!facades.length) return;
 
   // Возвращает HTML для iframe или null, если ID не задан
@@ -219,7 +219,7 @@ if (typeof Lenis !== 'undefined') {
     return iframe;
   }
 
-  facades.forEach((facade) => {
+  function wire(facade) {
     // Проверяем, есть ли вообще ID — иначе клик не вешаем
     if (!facade.dataset.videoId && !facade.dataset.vimeoId && !facade.dataset.mp4) return;
 
@@ -247,7 +247,12 @@ if (typeof Lenis !== 'undefined') {
         facade.innerHTML = posterHTML;
       }
     });
-  });
+  }
+
+  facades.forEach(wire);
+
+  // видео, добавленные из videos.json уже после загрузки страницы
+  document.addEventListener('facade:add', (e) => wire(e.detail));
 }());
 
 /* ─── 6. EMAIL — КОПИРОВАНИЕ ПО КЛИКУ ────────────────────────────────────── */
@@ -510,4 +515,46 @@ if (typeof Lenis !== 'undefined') {
     v.parentElement.style.position = 'relative';
     v.parentElement.appendChild(a);
   }, true);
+}());
+
+/* ─── 8. ДОПОЛНИТЕЛЬНЫЕ ВИДЕО ИЗ videos.json ─────────────────────────────────
+   Чтобы добавить ролик в проект — достаточно дописать строчку в videos.json:
+     "project-neydo.html": [
+       { "src": ".../neydo-2.mp4", "poster": "images/poster.jpg", "portrait": true }
+     ]
+   HTML трогать не нужно. Ключ — имя файла страницы.                               */
+(async function extraVideos() {
+  const page = (location.pathname.split('/').pop() || 'index.html');
+  let map;
+  try {
+    const res = await fetch('videos.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    map = await res.json();
+  } catch (_) { return; }
+
+  const list = map && map[page];
+  if (!Array.isArray(list) || !list.length) return;
+
+  const anchor =
+    document.querySelector('.project-video') ||
+    document.querySelector('.project-text');
+
+  list.forEach((v) => {
+    const sec = document.createElement('section');
+    sec.className = 'project-video';
+    sec.innerHTML =
+      '<div class="container">' +
+        '<div class="video-facade' + (v.portrait ? ' video-facade--portrait' : '') + '"' +
+             ' data-mp4="' + v.src + '">' +
+          '<img class="video-facade__poster" src="' + (v.poster || '') + '" alt="Видео" />' +
+          '<button class="play-btn" type="button" aria-label="Смотреть видео">' +
+            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>' +
+          '</button>' +
+        '</div>' +
+      '</div>';
+
+    (anchor ? anchor.parentNode : document.body).insertBefore(sec, anchor ? anchor.nextSibling : null);
+    sec.querySelectorAll('.video-facade, .video-frame').forEach((f) =>
+      document.dispatchEvent(new CustomEvent('facade:add', { detail: f })));
+  });
 }());
