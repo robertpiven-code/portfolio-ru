@@ -192,7 +192,9 @@ if (typeof Lenis !== 'undefined') {
       video.preload = 'auto';
       video.setAttribute('playsinline', '');
       video.setAttribute('webkit-playsinline', '');
-      if (facade.dataset.poster) video.poster = facade.dataset.poster;
+      const posterImg = facade.querySelector('img');
+      const poster = facade.dataset.poster || (posterImg ? posterImg.getAttribute('src') : '');
+      if (poster) video.poster = poster;
       return video;
     }
 
@@ -483,4 +485,29 @@ if (typeof Lenis !== 'undefined') {
       img.src = `${base}.${queue[next++]}`;
     });
   });
+}());
+
+/* ─── 5b. MP4 FALLBACK ──────────────────────────────────────────────────────
+   GitHub отдаёт файлы релиза с типом application/octet-stream — часть браузеров
+   (особенно Safari) отказывается играть такое прямо в <video>. Если ролик
+   не загрузился, показываем кнопку со ссылкой на файл. */
+(function mp4Fallback() {
+  document.addEventListener('error', (e) => {
+    const v = e.target;
+    if (!v || v.tagName !== 'VIDEO' || !v.src) return;
+    v.controls = false;
+    if (v.parentElement && v.parentElement.querySelector('.mp4-fallback')) return;
+
+    const a = document.createElement('a');
+    a.className = 'mp4-fallback';
+    a.href = v.src;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'Открыть видео';
+    a.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;' +
+      'justify-content:center;color:#fff;background:rgba(0,0,0,.72);' +
+      'font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;';
+    v.parentElement.style.position = 'relative';
+    v.parentElement.appendChild(a);
+  }, true);
 }());
