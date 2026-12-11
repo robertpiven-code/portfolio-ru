@@ -558,6 +558,18 @@ body.cursor-hover .cursor-dot {
   padding: 0 0 var(--sp-10);
 }
 
+.landing-full {
+  padding: 0 0 var(--sp-10);
+}
+
+.landing-full img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 60px;
+  background: #111;
+}
+
 .landing-strip__slide {
   width: 100%;
   line-height: 0; /* убирает зазор под inline-img */
