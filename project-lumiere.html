@@ -25,63 +25,100 @@
   <section class="project-head">
     <div class="container">
       <h1 class="project-head__title">Nunkoro</h1>
-      <p class="project-head__meta">2023 — 2026 · DOP, direction, editing, grading</p>
+      <p class="project-head__meta">2023 — 2026 · DOP, монтаж, цветокоррекция, ресайзы</p>
     </div>
   </section>
 
-  <!-- ─── PROJECT VIDEO ──────────────────────────────────────────────────────────
-       Плеер YouTube подставляется по клику (script.js, секция 5).
 
-       ВАЖНО ПРО ПОСТЕР: у этого видео нет кадра maxresdefault — YouTube отдаёт
-       на него 404 и картинку-заглушку. Поэтому в onerror стоит запасной
-       hqdefault.jpg, который существует всегда. Если захочешь свой кадр —
-       положи файл в images/ и замени src на "images/имя_файла.jpg",
-       тогда onerror можно удалить.
-  ──────────────────────────────────────────────────────────────────────────── -->
   <section class="project-video">
     <div class="container">
-      <div class="video-facade" data-mp4="https://github.com/robertpiven-code/portfolio-ru/releases/latest/download/lumiere.mp4">
-
-        <img
-          class="video-facade__poster"
-          src="images/lumiere_poster.jpg"
-          alt="Видео"
-        />
-
+      <div class="video-trio">
+      <div class="video-facade video-facade--portrait" data-mp4="https://github.com/robertpiven-code/portfolio-ru/releases/download/v1/nunkoro_seoil_edit_1.mp4">
+        <img class="video-facade__poster" src="images/nunkoro-landing.jpg" alt="Nunkoro — Seoul edit" loading="lazy" />
         <button class="play-btn" type="button" aria-label="Смотреть видео">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M8 5v14l11-7z" />
-          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
         </button>
-
+      </div>
+      <div class="video-facade video-facade--portrait" data-mp4="https://github.com/robertpiven-code/portfolio-ru/releases/download/v1/Seoul_mini_kitchen.mp4">
+        <img class="video-facade__poster" src="images/neydo-landing-1.jpg" alt="Nunkoro — Seoul mini kitchen" loading="lazy" />
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
+      <div class="video-facade video-facade--portrait" data-mp4="https://github.com/robertpiven-code/portfolio-ru/releases/download/v1/Seoul_mini.mp4">
+        <img class="video-facade__poster" src="images/neydo-landing-2.jpg" alt="Nunkoro — Seoul mini" loading="lazy" />
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── ABOUT THE PROJECT ─────────────────────────── -->
   <section class="project-text">
     <div class="container">
-      <h2 class="section-title reveal">О проекте</h2>
       <div class="project-text__body reveal">
         <p>
-          This project for Nunkoro Beauty is a series of different video formats shot in Korea: street,
-          how-to, and mood videos. Here are a couple of the mood videos, where the goal was to convey
-          the serene lifestyle the brand identifies with.
-        </p>
-        <p>
-          The client wanted calm videos with natural colors (in places almost log)
-          and a slow pace. For video content, they might seem boring, but the client
-          wanted to emphasize "pleasant ordinariness" and a peaceful routine — the space
-          where the product belongs.
+          Здесь собраны некоторые работы для бренда nunkoro — корейского бренда с атмосферой
+          спокойствия и чистоты, «приятной рутины». В основном делал 2 типа роликов:
+          атмосферные ролики для поддержания имиджа бренда и видео-инструкции для сайта,
+          сопровождающие товар на странице того же сайта. Часто нужно было продумывать ролики
+          без звуков, т.к. в дальнейшем smm-отдел накладывал свои вариации звуков. Также делал
+          ресайзы видео для его прокрутки в десятках торговых точках в нескольких странах
+          (ниже приведены несколько примеров ресайзов).
         </p>
       </div>
     </div>
   </section>
 
-  <!-- ─── LANDING PRESENTATION ────────────────────────── -->
-  <section class="landing-full">
+  <section class="landing-full" id="resizes">
     <div class="container">
-      <img src="images/nunkoro-landing.jpg" alt="Nunkoro — процесс производства" loading="lazy" />
+      <a class="lightbox-link" href="images/nunkoro_resizes.jpg" data-lightbox aria-label="Открыть resizes на весь экран">
+        <img src="images/nunkoro_resizes.jpg" alt="Nunkoro — примеры ресайзов" loading="lazy" />
+      </a>
+    </div>
+  </section>
+
+  <section class="project-video project-video--grid">
+    <div class="container">
+      <div class="video-grid">
+      <div class="video-facade video-facade--portrait" data-mp4="https://github.com/robertpiven-code/portfolio-ru/releases/download/v1/asi_serum_vertical_cleanup.mp4">
+        <img class="video-facade__poster" src="images/neydo-landing-3.jpg" alt="Видео" loading="lazy" />
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
+      <div class="video-facade video-facade--portrait" data-mp4="https://github.com/robertpiven-code/portfolio-ru/releases/download/v1/asian_overnight_vertical_cleanup.mp4">
+        <img class="video-facade__poster" src="images/neydo-landing-4.jpg" alt="Видео" loading="lazy" />
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
+      <div class="video-facade video-facade--portrait" data-mp4="https://github.com/robertpiven-code/portfolio-ru/releases/download/v1/reels_v3.2.mp4">
+        <img class="video-facade__poster" src="images/neydo-landing-5.jpg" alt="Видео" loading="lazy" />
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
+      <div class="video-facade" data-mp4="https://github.com/robertpiven-code/portfolio-ru/releases/download/v1/slide_reels_horizontal_2.mp4">
+        <img class="video-facade__poster" src="images/andplus-beauty_poster.jpg" alt="Видео" loading="lazy" />
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
+      <div class="video-facade video-facade--portrait" data-mp4="https://github.com/robertpiven-code/portfolio-ru/releases/download/v1/Sunset_2.1.mp4">
+        <img class="video-facade__poster" src="images/photo-01.jpg" alt="Видео" loading="lazy" />
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
+      <div class="video-facade video-facade--portrait" data-mp4="https://github.com/robertpiven-code/portfolio-ru/releases/download/v1/trouble_relif_2.mp4">
+        <img class="video-facade__poster" src="images/photo-02.jpg" alt="Видео" loading="lazy" />
+        <button class="play-btn" type="button" aria-label="Смотреть видео">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
+      </div>
     </div>
   </section>
 

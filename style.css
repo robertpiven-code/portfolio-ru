@@ -51,25 +51,29 @@ body {
   font-size: 16px;
   line-height: 1.6;
   overflow-x: hidden;
-  cursor: none;
 }
 
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 
-/* ─── NATIVE CURSOR OFF ──────────────────────────────────────────────────────
-   Браузер сам ставит cursor:pointer на ссылки и кнопки — перебиваем явно,
-   иначе поверх кастомного круга появляется «палец».
-────────────────────────────────────────────────────────────────────────────── */
-a, button, input, textarea, select, label, summary,
+/* ─── CURSOR ──────────────────────────────────────────────────────────────────
+   Системный курсор macOS: чёрная стрелка с белой обводкой. Кастомный кружок убран,
+   поэтому курсор не нужно отключать — браузер рисует свой. */
+a, button, input[type="submit"], label, summary,
 [role="button"], [role="link"], .project-card, .play-btn,
-.video-frame, .video-facade, .embed-16x9, .modal, .modal__close {
-  cursor: none;
+.video-frame, .video-facade, .lightbox-link {
+  cursor: pointer;
 }
 
-@media (hover: none) {
-  html, body, a, button, input, textarea, select { cursor: auto; }
+.video-facade__player,
+.modal__video {
+  cursor: default;
+}
+
+/* текст — курсор-балка, как в обычных сайтах */
+p, h1, h2, h3, span {
+  cursor: auto;
 }
 
 /* ─── LAYOUT ─────────────────────────────────────────────────────────────── */
@@ -109,46 +113,9 @@ p { color: var(--text); font-weight: 400; }
   margin-bottom: var(--sp-4);
 }
 
-/* ─── CUSTOM CURSOR ──────────────────────────────────────────────────────── */
-.cursor, .cursor-dot {
-  position: fixed;
-  top: 0; left: 0;
-  pointer-events: none;
-  z-index: 10000;
-  border-radius: 50%;
-  will-change: transform;
-}
 
-.cursor {
-  width: 30px; height: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  transition: width 280ms var(--ease), height 280ms var(--ease),
-              background 280ms var(--ease), border-color 280ms var(--ease),
-              box-shadow 280ms var(--ease), opacity 160ms linear;
-}
 
-.cursor-dot {
-  width: 5px; height: 5px;
-  background: var(--text);
-  transition: background 280ms var(--ease), opacity 160ms linear;
-}
 
-/* При наведении на видео, кнопку или карточку — круг растёт и краснеет */
-body.cursor-hover .cursor {
-  width: 56px; height: 56px;
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  box-shadow: 0 0 22px rgba(255, 45, 45, 0.35);
-}
-
-body.cursor-hover .cursor-dot {
-  background: var(--accent);
-  opacity: 0;
-}
-
-@media (hover: none) {
-  .cursor, .cursor-dot { display: none; }
-}
 
 /* ─── REVEAL ─────────────────────────────────────────────────────────────── */
 .reveal {
@@ -203,7 +170,7 @@ body.cursor-hover .cursor-dot {
   aspect-ratio: 16 / 9;
   background: #0a0a0a;
   overflow: hidden;
-  cursor: none;
+  cursor: pointer;
 }
 
 .video-frame__poster {
@@ -232,7 +199,7 @@ body.cursor-hover .cursor-dot {
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: none;
+  cursor: pointer;
   transition: background 240ms var(--ease), transform 240ms var(--ease),
               border-color 240ms var(--ease), color 240ms var(--ease);
 }
@@ -418,7 +385,7 @@ body.cursor-hover .cursor-dot {
   padding: var(--sp-3);
   opacity: 0;
   transition: opacity 280ms var(--ease);
-  cursor: none;
+  cursor: pointer;
 }
 
 .modal[hidden] { display: none; }
@@ -455,7 +422,7 @@ body.cursor-hover .cursor-dot {
   color: var(--text);
   font-size: 24px;
   line-height: 1;
-  cursor: none;
+  cursor: pointer;
   transition: border-color 200ms var(--ease), background 200ms var(--ease),
               color 200ms var(--ease);
 }
@@ -496,7 +463,7 @@ body.cursor-hover .cursor-dot {
   aspect-ratio: 16 / 9;
   background: #0a0a0a;
   overflow: hidden;
-  cursor: none;
+  cursor: pointer;
 }
 
 .video-facade--portrait {
@@ -628,7 +595,7 @@ body.cursor-hover .cursor-dot {
   background: #111;
   overflow: hidden;
   aspect-ratio: var(--photo-ratio);
-  cursor: none;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   appearance: none;
 }
@@ -685,7 +652,7 @@ body.cursor-hover .cursor-dot {
   padding: 64px 80px 76px;
   opacity: 0;
   transition: opacity 300ms var(--ease);
-  cursor: none;
+  cursor: pointer;
 }
 
 .lightbox[hidden] { display: none; }
@@ -731,7 +698,7 @@ body.cursor-hover .cursor-dot {
   color: var(--text);
   opacity: 0.55;
   transition: opacity 240ms var(--ease), color 240ms var(--ease), transform 240ms var(--ease);
-  cursor: none;
+  cursor: pointer;
 }
 
 .lightbox__close:hover,

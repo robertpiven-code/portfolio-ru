@@ -25,52 +25,43 @@ if (typeof Lenis !== 'undefined') {
   requestAnimationFrame(raf);
 }
 
-/* ─── 2. CUSTOM CURSOR ───────────────────────────────────────────────────── */
-(function initCursor() {
-  if (!window.matchMedia('(hover: hover)').matches) return;
 
-  const ring = document.getElementById('cursor');
-  const dot  = document.getElementById('cursorDot');
-  if (!ring || !dot) return;
 
-  let mouseX = 0, mouseY = 0;
-  let dotX = 0, dotY = 0;
-  let ringX = 0, ringY = 0;
+/* ─── 2b. LIGHTBOX (resizes на весь экран) ─────────────────────────────────── */
+(function initLightbox() {
+  const links = document.querySelectorAll('[data-lightbox]');
+  if (!links.length) return;
 
-  window.addEventListener('pointermove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
+  let box = null;
 
-  function animate() {
-    dotX  += (mouseX - dotX)  * 0.6;
-    dotY  += (mouseY - dotY)  * 0.6;
-    ringX += (mouseX - ringX) * 0.13;
-    ringY += (mouseY - ringY) * 0.13;
-
-    dot.style.transform  = `translate(calc(${dotX}px - 50%), calc(${dotY}px - 50%))`;
-    ring.style.transform = `translate(calc(${ringX}px - 50%), calc(${ringY}px - 50%))`;
-
-    requestAnimationFrame(animate);
+  function close() {
+    if (!box) return;
+    box.remove();
+    box = null;
+    document.body.classList.remove('lightbox-open');
+    document.removeEventListener('keydown', onKey);
   }
-  requestAnimationFrame(animate);
 
-  const targets = 'a, button, .video-frame, .video-facade, .project-card';
+  function onKey(e) { if (e.key === 'Escape') close(); }
 
-  document.addEventListener('pointerover', (e) => {
-    if (e.target.closest(targets)) document.body.classList.add('cursor-hover');
-  });
-  document.addEventListener('pointerout', (e) => {
-    if (e.target.closest(targets)) document.body.classList.remove('cursor-hover');
-  });
+  function open(href, alt) {
+    box = document.createElement('div');
+    box.className = 'lightbox';
+    box.innerHTML =
+      '<img src="' + href + '" alt="' + (alt || '') + '">' +
+      '<span class="lightbox__hint">Esc или клик — закрыть</span>';
+    document.body.appendChild(box);
+    document.body.classList.add('lightbox-open');
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+  }
 
-  document.addEventListener('pointerleave', () => {
-    ring.style.opacity = '0';
-    dot.style.opacity  = '0';
-  });
-  document.addEventListener('pointerenter', () => {
-    ring.style.opacity = '1';
-    dot.style.opacity  = '1';
+  links.forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const img = a.querySelector('img');
+      open(a.getAttribute('href'), img ? img.alt : '');
+    });
   });
 }());
 
