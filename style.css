@@ -468,6 +468,10 @@ p { color: var(--text); font-weight: 400; }
 
 .video-facade--portrait {
   aspect-ratio: 9 / 16;
+}
+
+/* одиночное вертикальное видео вне сетки (andplus и др.) — по центру */
+.project-video > .container > .video-facade--portrait {
   max-width: 440px;
   margin-left: auto;
   margin-right: auto;
@@ -483,6 +487,10 @@ p { color: var(--text); font-weight: 400; }
 
 .video-facade:hover .video-facade--portrait {
   aspect-ratio: 9 / 16;
+}
+
+/* одиночное вертикальное видео вне сетки (andplus и др.) — по центру */
+.project-video > .container > .video-facade--portrait {
   max-width: 440px;
   margin-left: auto;
   margin-right: auto;
@@ -831,3 +839,49 @@ body.lightbox-open { overflow: hidden; }
 }
 
 .modal__frame { background: #000; }
+
+/* ─── СЕТКИ ВИДЕО ────────────────────────────────────────────────────────────
+   Раньше этих правил не было: рамки шли в один столбец на всю ширину,
+   и страница растягивалась на несколько экранов прокрутки.                    */
+
+.video-trio,
+.video-grid {
+  display: grid;
+  gap: 10px;
+  align-items: start;
+}
+
+.video-trio { grid-template-columns: repeat(3, 1fr); }
+.video-grid { grid-template-columns: repeat(3, 1fr); }
+
+/* внутри сетки рамка занимает всю ячейку, без ограничения ширины */
+.video-trio .video-facade,
+.video-grid .video-facade {
+  max-width: none;
+  margin: 0;
+  aspect-ratio: 9 / 16;
+}
+
+/* горизонтальный ролик — на всю ширину строки */
+.video-grid .video-facade:not(.video-facade--portrait) {
+  aspect-ratio: 16 / 9;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .video-trio, .video-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .video-trio, .video-grid { grid-template-columns: 1fr; }
+}
+
+/* синий системный контур после клика убираем */
+.video-facade:focus,
+.video-facade:focus-visible,
+.play-btn:focus,
+.play-btn:focus-visible,
+.lightbox-link:focus,
+.lightbox-link:focus-visible {
+  outline: none;
+}
