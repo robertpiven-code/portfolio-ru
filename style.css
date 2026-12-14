@@ -885,3 +885,71 @@ body.lightbox-open { overflow: hidden; }
 .lightbox-link:focus-visible {
   outline: none;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ВИДЕО-КОМПОЗИЦИИ НА СТРАНИЦАХ ПРОЕКТОВ
+   .video-pair    — горизонтальное и вертикальное рядом
+   .text-video    — текст и вертикальное видео в один ряд
+   .video-compact — плотная сетка роликов
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.video-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 10px;
+  align-items: start;
+}
+
+.video-pair .video-facade {
+  max-width: none;
+  margin: 0;
+}
+
+.video-pair .video-facade:not(.video-facade--portrait) { aspect-ratio: 16 / 9; }
+.video-pair .video-facade--portrait { aspect-ratio: 9 / 16; }
+
+.text-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.text-video > .project-text__body { max-width: none; }
+
+.text-video .video-facade {
+  max-width: none;
+  margin: 0;
+  aspect-ratio: 9 / 16;
+}
+
+.video-compact {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.video-compact .video-facade {
+  max-width: none;
+  margin: 0;
+  aspect-ratio: 9 / 16;
+}
+
+@media (max-width: 980px) {
+  .video-compact { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .text-video { grid-template-columns: 1fr; }
+  .text-video .video-facade { max-width: 320px; }
+}
+
+@media (max-width: 760px) {
+  .video-pair { grid-template-columns: 1fr; }
+  .video-pair .video-facade--portrait { max-width: 320px; }
+}
+
+@media (max-width: 600px) {
+  .video-compact { grid-template-columns: repeat(2, 1fr); }
+}
