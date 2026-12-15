@@ -954,24 +954,6 @@ body.lightbox-open { overflow: hidden; }
   .video-compact { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ─── ГОРИЗОНТАЛЬНЫЕ РОЛИКИ ПО ДВА В РЯД (OKOLO) ─────────────────────────── */
-.video-duo {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  align-items: start;
-}
-
-.video-duo .video-facade {
-  max-width: none;
-  margin: 0;
-  aspect-ratio: 16 / 9;
-}
-
-@media (max-width: 760px) {
-  .video-duo { grid-template-columns: 1fr; }
-}
-
 /* вертикальное видео шире, чем в andplus — почти половина горизонтального */
 .text-video.text-video--wide {
   grid-template-columns: minmax(0, 1fr) 480px;
